@@ -245,7 +245,7 @@ export default function Studio() {
                 onClick={() => {
                   const a = document.createElement('a');
                   a.href = URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' }));
-                  a.download = `ojas-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                  a.download = `mojo-backup-${new Date().toISOString().slice(0, 10)}.json`;
                   a.click();
                 }}
               >
@@ -266,7 +266,7 @@ export default function Studio() {
                     setImportErr('');
                     importAll(await f.text());
                   } catch (err) {
-                    setImportErr((err as Error).message || 'That file is not an Ojas backup.');
+                    setImportErr((err as Error).message || 'That file is not a Mojo backup.');
                   }
                 }}
               />

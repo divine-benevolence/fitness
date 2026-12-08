@@ -79,7 +79,7 @@ export default function Builder({ id }: { id: string }) {
             Compose your <em>own session.</em>
           </>
         }
-        lede="Add exercises, set the reps or time, the sets and the rests. Let Ojas add a warm-up and cool-down that match the muscles you chose — then press play and follow the coach."
+        lede="Add exercises, set the reps or time, the sets and the rests. Let Mojo add a warm-up and cool-down that match the muscles you chose — then press play and follow the coach."
       />
       <div className="builder">
         <div className="builder-main">

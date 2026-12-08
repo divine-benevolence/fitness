@@ -9,7 +9,7 @@ export interface Store<T> {
   reset(): void;
 }
 
-const PREFIX = 'ojas:';
+const PREFIX = 'mojo:';
 
 function load<T>(key: string, initial: T, merge?: (saved: T, initial: T) => T): T {
   try {
@@ -62,12 +62,12 @@ export function exportAll(): string {
     const k = localStorage.key(i)!;
     if (k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)!);
   }
-  return JSON.stringify({ app: 'ojas', version: 1, saved: new Date().toISOString(), data: out }, null, 2);
+  return JSON.stringify({ app: 'mojo', version: 1, saved: new Date().toISOString(), data: out }, null, 2);
 }
 
 export function importAll(json: string) {
   const parsed = JSON.parse(json) as { app?: string; data?: Record<string, unknown> };
-  if (parsed.app !== 'ojas' || !parsed.data) throw new Error('This file is not an Ojas backup.');
+  if (parsed.app !== 'mojo' || !parsed.data) throw new Error('This file is not a Mojo backup.');
   for (const [k, v] of Object.entries(parsed.data)) localStorage.setItem(PREFIX + k, JSON.stringify(v));
   location.reload();
 }

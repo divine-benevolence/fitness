@@ -1,19 +1,19 @@
-# 💪 Ojas — move, nourish, breathe, sleep
+# 💪 Mojo — move, nourish, breathe, sleep
 
-**Ojas** (ओजस्, Sanskrit for *vitality*) is a free, private, no-account wellness site: follow-along workouts led by a live 3D coach, a vegetarian nutrition atlas built on the official Dietary Reference Intakes, breathing and meditation, and sleep tools. Everything runs in the browser, so it hosts on GitHub Pages with no server.
+**Get your mojo.** Mojo is a free, private, no-account wellness site: follow-along workouts led by a live 3D coach, a vegetarian nutrition atlas built on the official Dietary Reference Intakes, breathing and meditation, and sleep tools. Everything runs in the browser, so it hosts on GitHub Pages with no server.
 
 ---
 
 ## What's inside
 
 ### Move
-- **Follow-along classes (10 / 20 / 30 min).** Choose a focus (full body, upper, lower, core, glutes, chest, back, arms, cardio or stretch) and an intensity. Ojas builds a class to the minute: a warm-up that raises the pulse and mobilises the joints you'll use, interval rounds, then a cool-down that stretches what you worked. 16 curated classes sit on the home page and under *Programs → Follow-along*.
+- **Follow-along classes (10 / 20 / 30 min).** Choose a focus (full body, upper, lower, core, glutes, chest, back, arms, cardio or stretch) and an intensity. Mojo builds a class to the minute: a warm-up that raises the pulse and mobilises the joints you'll use, interval rounds, then a cool-down that stretches what you worked. 16 curated classes sit on the home page and under *Programs → Follow-along*.
 - **A 3D coach performs every rep in real time.** It isn't a video or a slideshow. The figure's movement is driven by the session clock, so each rep lines up with the count. It blends smoothly between moves, the camera glides to the best angle for each one, and during rests the coach previews the next move in slow motion.
 - **The player** has voice cues, beeps, a halfway call and a 3-2-1 countdown. The timer can flash as an edge glow, a full screen or a ring pulse. There's also tempo control, mirror mode, a seekable timeline and a screen wake lock. Music comes from built-in ambient beds (drone, rain, waves, pulse) or one tap to open your own Spotify, Apple Music or YouTube Music.
 - **The body explorer**: tap a muscle on the 3D figure to see the exercises that train it, or start a quick session for that area.
 - **69 bodyweight exercises**, each with cues, common mistakes, easier and harder variations, MET values and the muscles worked. You can watch any of them at 0.5×–1.25× speed, from any angle.
 - **33 programs**, including the classic 7-minute HICT circuit (Klika & Jordan, ACSM 2013). Every program starts with a warm-up and ends with a cool-down.
-- **A builder**: pick exercises and set reps or time, sets and rests per move; Ojas can add an auto warm-up and cool-down.
+- **A builder**: pick exercises and set reps or time, sets and rests per move; Mojo can add an auto warm-up and cool-down.
 - **A movement mind map** that grows from the body to regions to muscles to exercises, each drawn as a moving picture.
 
 ### Nourish (vegetarian, no egg; dairy and vegan both supported)
@@ -24,7 +24,7 @@
   - the top vegetarian foods for it, per serving or per 100 g
   - **supplement forms ranked** (for example, magnesium glycinate vs citrate vs oxide)
   - references for every number
-- **Plate check**: add a day's meals and Ojas totals 30 nutrients from USDA SR28 data, shows what's low or over the limit, and suggests foods that would close each gap.
+- **Plate check**: add a day's meals and Mojo totals 30 nutrients from USDA SR28 data, shows what's low or over the limit, and suggests foods that would close each gap.
 - **A nutrition mind map** that grows from macro/micro to protein/carbs/fat to types, then daily quantities, then foods with pictures. There's also a **full DRI table** for every age band, which you can copy as CSV, download or print.
 - **Supplement guide**: who actually needs what, the best form of each, how to read a label for elemental amounts, and what the evidence says on sports supplements.
 - **109 foods**, coloured 3D pictures, each traceable to its USDA NDB number.
@@ -113,7 +113,7 @@ Every nutrient page links its own references; the full list is on the **About** 
 - **ISSN** position stands on protein and creatine; the **Compendium of Physical Activities** for MET values; and **Mifflin–St Jeor** for energy estimates.
 - **AASM** sleep-duration consensus, research on caffeine pharmacokinetics, and Balban et al. 2023 on cyclic sighing.
 
-> Ojas is for education and general fitness, not medical advice. Check with a doctor before starting a new exercise programme or supplement, especially if you are pregnant, have a medical condition or take medication.
+> Mojo is for education and general fitness, not medical advice. Check with a doctor before starting a new exercise programme or supplement, especially if you are pregnant, have a medical condition or take medication.
 
 ---
 
@@ -137,7 +137,7 @@ What makes people come back is less about features and more about **friction, fe
 6. **Recipes and a weekly plate.** Turn the Plate check into meal ideas that fill the gaps you see most often, then into a shopping list.
 7. **Health data import.** Read steps or sleep from a file export (Apple Health XML, Google Fit or Fitbit CSV) without a server.
 8. **Accessibility pass.** Captions are already on screen. Next: audio descriptions of each move, higher-contrast themes, and a screen-reader run-through.
-9. **Real-world check.** Ask a physiotherapist and a registered dietitian to review the cues, progressions and nutrient copy. Ojas already cites sources, and expert review makes the site properly trustworthy.
+9. **Real-world check.** Ask a physiotherapist and a registered dietitian to review the cues, progressions and nutrient copy. Mojo already cites sources, and expert review makes the site properly trustworthy.
 10. **Optional sync.** If people ask for it, add end-to-end-encrypted sync (for example via a user-provided cloud file) while keeping the no-account default.
 
 ---

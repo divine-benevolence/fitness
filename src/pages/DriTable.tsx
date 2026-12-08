@@ -43,7 +43,7 @@ export default function DriTable() {
     const blob = new Blob([csv(mode, ul)], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `ojas-dri-${mode}.csv`;
+    a.download = `mojo-dri-${mode}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
   };

@@ -92,7 +92,7 @@ export default function Plate() {
             What is your day <em>missing?</em>
           </>
         }
-        lede="Add what you eat on a typical day. Ojas totals 30 nutrients from USDA food data and compares them with your personal targets — then suggests the vegetarian foods that would close each gap."
+        lede="Add what you eat on a typical day. Mojo totals 30 nutrients from USDA food data and compares them with your personal targets — then suggests the vegetarian foods that would close each gap."
       >
         <select
           className="input"

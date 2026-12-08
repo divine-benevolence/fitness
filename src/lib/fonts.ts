@@ -37,17 +37,17 @@ export interface FontDef {
 const v = (url: string, style?: 'italic'): Face => ({ url, weight: '100 900', style });
 
 export const FONTS: FontDef[] = [
-  { id: 'fraunces', name: 'Fraunces', family: 'Ojas Fraunces', fallback: 'Georgia, serif', note: 'Soft, wonky old-style serif', roles: ['display', 'numerals'], faces: [v(fraunces), v(frauncesItalic, 'italic')] },
-  { id: 'instrument', name: 'Instrument Serif', family: 'Ojas Instrument', fallback: 'Georgia, serif', note: 'Elegant condensed editorial serif', roles: ['display'], faces: [{ url: instrument, weight: '400' }, { url: instrumentItalic, weight: '400', style: 'italic' }] },
-  { id: 'syne', name: 'Syne', family: 'Ojas Syne', fallback: 'system-ui, sans-serif', note: 'Art-gallery grotesk with flair', roles: ['display'], faces: [v(syne)] },
-  { id: 'unbounded', name: 'Unbounded', family: 'Ojas Unbounded', fallback: 'system-ui, sans-serif', note: 'Wide, round and loud', roles: ['display', 'numerals'], faces: [v(unbounded)] },
-  { id: 'space', name: 'Space Grotesk', family: 'Ojas Space', fallback: 'system-ui, sans-serif', note: 'Quirky technical grotesk', roles: ['display', 'body', 'numerals'], faces: [v(space)] },
-  { id: 'outfit', name: 'Outfit', family: 'Ojas Outfit', fallback: 'system-ui, sans-serif', note: 'Geometric and friendly', roles: ['display', 'body', 'numerals'], faces: [v(outfit)] },
-  { id: 'manrope', name: 'Manrope', family: 'Ojas Manrope', fallback: 'system-ui, sans-serif', note: 'Modern, open, calm', roles: ['display', 'body'], faces: [v(manrope)] },
-  { id: 'inter', name: 'Inter', family: 'Ojas Inter', fallback: 'system-ui, sans-serif', note: 'Neutral and very readable', roles: ['body'], faces: [v(inter), v(interItalic, 'italic')] },
-  { id: 'dmsans', name: 'DM Sans', family: 'Ojas DM Sans', fallback: 'system-ui, sans-serif', note: 'Low-contrast, gentle', roles: ['body'], faces: [v(dmsans), v(dmsansItalic, 'italic')] },
-  { id: 'atkinson', name: 'Atkinson Hyperlegible', family: 'Ojas Atkinson', fallback: 'system-ui, sans-serif', note: 'Designed for low vision', roles: ['body'], faces: [{ url: atkinson, weight: '400' }, { url: atkinsonBold, weight: '700' }] },
-  { id: 'jetbrains', name: 'JetBrains Mono', family: 'Ojas JetBrains', fallback: 'ui-monospace, monospace', note: 'Monospaced, precise', roles: ['numerals'], faces: [v(jetbrains)] },
+  { id: 'fraunces', name: 'Fraunces', family: 'Mojo Fraunces', fallback: 'Georgia, serif', note: 'Soft, wonky old-style serif', roles: ['display', 'numerals'], faces: [v(fraunces), v(frauncesItalic, 'italic')] },
+  { id: 'instrument', name: 'Instrument Serif', family: 'Mojo Instrument', fallback: 'Georgia, serif', note: 'Elegant condensed editorial serif', roles: ['display'], faces: [{ url: instrument, weight: '400' }, { url: instrumentItalic, weight: '400', style: 'italic' }] },
+  { id: 'syne', name: 'Syne', family: 'Mojo Syne', fallback: 'system-ui, sans-serif', note: 'Art-gallery grotesk with flair', roles: ['display'], faces: [v(syne)] },
+  { id: 'unbounded', name: 'Unbounded', family: 'Mojo Unbounded', fallback: 'system-ui, sans-serif', note: 'Wide, round and loud', roles: ['display', 'numerals'], faces: [v(unbounded)] },
+  { id: 'space', name: 'Space Grotesk', family: 'Mojo Space', fallback: 'system-ui, sans-serif', note: 'Quirky technical grotesk', roles: ['display', 'body', 'numerals'], faces: [v(space)] },
+  { id: 'outfit', name: 'Outfit', family: 'Mojo Outfit', fallback: 'system-ui, sans-serif', note: 'Geometric and friendly', roles: ['display', 'body', 'numerals'], faces: [v(outfit)] },
+  { id: 'manrope', name: 'Manrope', family: 'Mojo Manrope', fallback: 'system-ui, sans-serif', note: 'Modern, open, calm', roles: ['display', 'body'], faces: [v(manrope)] },
+  { id: 'inter', name: 'Inter', family: 'Mojo Inter', fallback: 'system-ui, sans-serif', note: 'Neutral and very readable', roles: ['body'], faces: [v(inter), v(interItalic, 'italic')] },
+  { id: 'dmsans', name: 'DM Sans', family: 'Mojo DM Sans', fallback: 'system-ui, sans-serif', note: 'Low-contrast, gentle', roles: ['body'], faces: [v(dmsans), v(dmsansItalic, 'italic')] },
+  { id: 'atkinson', name: 'Atkinson Hyperlegible', family: 'Mojo Atkinson', fallback: 'system-ui, sans-serif', note: 'Designed for low vision', roles: ['body'], faces: [{ url: atkinson, weight: '400' }, { url: atkinsonBold, weight: '700' }] },
+  { id: 'jetbrains', name: 'JetBrains Mono', family: 'Mojo JetBrains', fallback: 'ui-monospace, monospace', note: 'Monospaced, precise', roles: ['numerals'], faces: [v(jetbrains)] },
 ];
 export const FONT_BY_ID = Object.fromEntries(FONTS.map((f) => [f.id, f])) as Record<FontId, FontDef>;
 

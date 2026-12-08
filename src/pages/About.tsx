@@ -14,14 +14,14 @@ export default function About() {
   return (
     <div className="page narrow">
       <PageHead
-        eyebrow="About Ojas"
+        eyebrow="About Mojo"
         emoji="heart"
         title={
           <>
             Built to be <em>trusted.</em>
           </>
         }
-        lede="Ojas (ओजस्) is Sanskrit for vitality — the essence that comes from good food, movement, breath and rest. This site is a free, private companion for all four."
+        lede="Mojo is that get-up-and-go feeling: the energy that comes from good food, movement, breath and rest. This site is a free, private companion for all four."
       />
       <div className="prose stack">
         <div className="card pad">
@@ -50,7 +50,7 @@ export default function About() {
         <div className="card pad">
           <h2 className="h3">Please read</h2>
           <p>
-            Ojas is for education and general fitness. It is not medical advice and does not diagnose or treat anything. Check with a doctor before starting a new exercise program — especially if you are pregnant, have a heart, joint or other condition, or take medication — and stop any exercise that causes pain, dizziness or breathlessness beyond normal effort. Nutrient needs differ in pregnancy, breastfeeding, illness and for athletes; supplements can interact with medicines. Calorie figures are estimates.
+            Mojo is for education and general fitness. It is not medical advice and does not diagnose or treat anything. Check with a doctor before starting a new exercise program — especially if you are pregnant, have a heart, joint or other condition, or take medication — and stop any exercise that causes pain, dizziness or breathlessness beyond normal effort. Nutrient needs differ in pregnancy, breastfeeding, illness and for athletes; supplements can interact with medicines. Calorie figures are estimates.
           </p>
         </div>
         <div className="card pad">

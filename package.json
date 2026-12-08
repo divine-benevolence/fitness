@@ -1,9 +1,9 @@
 {
-  "name": "ojas",
+  "name": "mojo",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Ojas — a living atlas of the body: guided bodyweight workouts with a 3D coach, vegetarian nutrition atlas, breathing and sleep.",
+  "description": "Mojo — a living atlas of the body: guided bodyweight workouts with a 3D coach, vegetarian nutrition atlas, breathing and sleep.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

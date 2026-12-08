@@ -139,9 +139,9 @@ export function App() {
       <div className="grain" aria-hidden="true" />
       {!immersive && (
         <header className="topbar">
-          <a className="brand" href="#today" aria-label="Ojas — home">
+          <a className="brand" href="#today" aria-label="Mojo — home">
             <Emoji name="muscle" size={30} />
-            <span>Ojas</span>
+            <span>Mojo</span>
           </a>
           <nav className="toplinks" aria-label="Quick links">
             <a href="#programs">Programs</a>

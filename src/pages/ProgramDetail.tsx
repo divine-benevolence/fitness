@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Figure } from '../components/Figure';
 import { Icon } from '../components/Icon';
 import { Poster } from '../components/Poster';
-import { Emoji, ExtLink, Level } from '../components/ui';
+import { ConfirmButton, Emoji, ExtLink, Level } from '../components/ui';
 import { EX_BY_ID } from '../data/exercises';
 import { PROGRAM_BY_ID, resolveWorkout } from '../data/programs';
 import { REFS } from '../data/refs';
@@ -85,17 +85,16 @@ export default function ProgramDetail({ id }: { id: string }) {
                 <a className="btn" href={`#builder-${w.id}`}>
                   <Icon name="edit" size={16} /> Edit
                 </a>
-                <button
+                <ConfirmButton
                   className="btn ghost"
-                  onClick={() => {
-                    if (confirm(`Delete “${w.name}”?`)) {
-                      workouts.set((l) => l.filter((x) => x.id !== w.id));
-                      go('programs');
-                    }
+                  ask={<>Tap again to delete</>}
+                  onConfirm={() => {
+                    workouts.set((l) => l.filter((x) => x.id !== w.id));
+                    go('programs');
                   }}
                 >
                   <Icon name="trash" size={16} /> Delete
-                </button>
+                </ConfirmButton>
               </>
             ) : (
               <a className="btn" href={`#builder?from=${w.id}`}>

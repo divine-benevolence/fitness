@@ -2646,3 +2646,17 @@ table.dri .group-row th {
     grid-template-columns: minmax(0, 1fr) 110px auto;
   }
 }
+
+/* two-tap confirm + end-session dialog */
+.btn.armed {
+  background: color-mix(in srgb, var(--bad) 18%, transparent);
+  border-color: var(--bad);
+  color: var(--ink);
+  animation: rise 0.25s var(--ease);
+}
+.pl-ask {
+  max-width: 520px;
+}
+.pl-ask .row {
+  flex-wrap: wrap;
+}

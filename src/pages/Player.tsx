@@ -44,6 +44,7 @@ function Session({ w }: { w: Workout }) {
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
   const [waiting, setWaiting] = useState(false);
+  const [askExit, setAskExit] = useState(false);
   const [tempo, setTempo] = useState(1);
   const [mirror, setMirror] = useState(false);
   const [ambient, setAmbient] = useState<Ambient>('off');
@@ -208,6 +209,10 @@ function Session({ w }: { w: Workout }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input,select,textarea')) return;
+      if (askExit) {
+        if (e.key === 'Escape') keepGoing();
+        return;
+      }
       if (e.key === ' ') {
         e.preventDefault();
         if (!started) begin();
@@ -227,11 +232,18 @@ function Session({ w }: { w: Workout }) {
     goTo(0);
     setPlay(true);
   };
-  const exit = () => {
+  const exit = (force = false) => {
     setPlay(false);
     speechSynthesis?.cancel();
-    if (started && !finished && elapsed() + startsAt[idx] > 60 && !confirm('End this session?')) return;
+    if (!force && started && !finished && elapsed() + startsAt[idx] > 60) {
+      setAskExit(true);
+      return;
+    }
     history.length > 1 ? history.back() : go('move');
+  };
+  const keepGoing = () => {
+    setAskExit(false);
+    setPlay(true);
   };
 
   const el = Math.min(elapsed(), dur);
@@ -261,7 +273,7 @@ function Session({ w }: { w: Workout }) {
       {flashing && <div key={Math.ceil(left)} className={`flash flash-${s.flash}`} aria-hidden="true" />}
 
       <div className="pl-top">
-        <button className="icon-btn" onClick={exit} aria-label="End session">
+        <button className="icon-btn" onClick={() => exit()} aria-label="End session">
           <Icon name="close" />
         </button>
         <div className="pl-title">
@@ -419,6 +431,37 @@ function Session({ w }: { w: Workout }) {
             <p className="small muted" style={{ marginTop: 14 }}>
               Space = play/pause · ← → = skip · M = mirror. The coach paces every rep — move with it. Stop if anything hurts.
             </p>
+          </div>
+        </div>
+      )}
+
+      {askExit && (
+        <div className="pl-overlay" role="dialog" aria-modal="true" aria-labelledby="pl-ask">
+          <div className="pl-start card pad reveal center pl-ask">
+            <p className="eyebrow">Paused</p>
+            <h2 className="h2" id="pl-ask">
+              End this session?
+            </h2>
+            <p className="muted">Sessions are saved to your Garden when you finish. You can also skip ahead to the cool-down.</p>
+            <div className="row center-row">
+              <button className="btn primary" onClick={keepGoing} autoFocus>
+                <Icon name="play" size={16} /> Keep going
+              </button>
+              <button
+                className="btn"
+                onClick={() => {
+                  const cd = steps.findIndex((x) => x.section === 'cooldown');
+                  setAskExit(false);
+                  if (cd > idx) goTo(cd);
+                  setPlay(true);
+                }}
+              >
+                Skip to cool-down
+              </button>
+              <button className="btn ghost" onClick={() => exit(true)}>
+                End session
+              </button>
+            </div>
           </div>
         </div>
       )}

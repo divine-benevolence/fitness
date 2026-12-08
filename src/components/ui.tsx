@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
 export const EMOJI = {
@@ -116,5 +116,30 @@ export function ExtLink({ href, children, className }: { href: string; children:
       {children}
       <Icon name="external" size={13} />
     </a>
+  );
+}
+
+/** A button that asks for a second tap before doing something destructive (no browser dialogs, which some hosts block). */
+export function ConfirmButton({ className = 'btn', ask, onConfirm, children }: { className?: string; ask: ReactNode; onConfirm: () => void; children: ReactNode }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 4000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button
+      type="button"
+      className={`${className} ${armed ? 'armed' : ''}`}
+      aria-live="polite"
+      onClick={() => {
+        if (armed) {
+          setArmed(false);
+          onConfirm();
+        } else setArmed(true);
+      }}
+    >
+      {armed ? ask : children}
+    </button>
   );
 }

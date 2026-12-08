@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Figure } from '../components/Figure';
 import { Icon } from '../components/Icon';
 import { Poster } from '../components/Poster';
-import { PageHead, Ring, Seg, Toggle } from '../components/ui';
+import { ConfirmButton, PageHead, Ring, Seg, Toggle } from '../components/ui';
 import { EX_BY_ID } from '../data/exercises';
 import { AVATARS } from '../figure/avatars';
 import { cue, speak, voices } from '../lib/audio';
@@ -16,6 +16,7 @@ const PREVIEW = ['squat', 'jumping-jacks', 'push-up', 'side-lunge', 'cobra'];
 export default function Studio() {
   const s = useSettings();
   const [pv, setPv] = useState(0);
+  const [importErr, setImportErr] = useState('');
   const [flashDemo, setFlashDemo] = useState(0);
   const [vs, setVs] = useState(voices());
   const file = useRef<HTMLInputElement>(null);
@@ -49,9 +50,9 @@ export default function Studio() {
         }
         lede="Colours, typefaces, your coach’s look, how the timer flashes and how the coach sounds. Everything changes live and is saved on this device."
       >
-        <button className="btn ghost" onClick={() => confirm('Reset all Studio settings? Your profile stays.') && settings.set({ ...DEFAULT_SETTINGS, profile: s.profile })}>
+        <ConfirmButton className="btn ghost" ask="Tap again to reset (profile stays)" onConfirm={() => settings.set({ ...DEFAULT_SETTINGS, profile: s.profile })}>
           Reset to default
-        </button>
+        </ConfirmButton>
       </PageHead>
 
       <div className="studio">
@@ -262,13 +263,15 @@ export default function Studio() {
                   const f = e.target.files?.[0];
                   if (!f) return;
                   try {
+                    setImportErr('');
                     importAll(await f.text());
                   } catch (err) {
-                    alert((err as Error).message);
+                    setImportErr((err as Error).message || 'That file is not an Ojas backup.');
                   }
                 }}
               />
             </div>
+            {importErr && <p className="small bad-text">{importErr}</p>}
           </section>
         </div>
       </div>

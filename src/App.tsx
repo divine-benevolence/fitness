@@ -19,6 +19,7 @@ const MindMapPage = lazy(() => import('./pages/NutritionMap'));
 const DriTable = lazy(() => import('./pages/DriTable'));
 const Plate = lazy(() => import('./pages/Plate'));
 const Supplements = lazy(() => import('./pages/Supplements'));
+const Labels = lazy(() => import('./pages/Labels'));
 const Breathe = lazy(() => import('./pages/Breathe'));
 const Sleep = lazy(() => import('./pages/Sleep'));
 const Studio = lazy(() => import('./pages/Studio'));
@@ -29,6 +30,7 @@ const NAV: { id: string; label: string; emoji: keyof typeof EMOJI; match: string
   { id: 'today', label: 'Today', emoji: 'sunflower', match: ['today'] },
   { id: 'move', label: 'Move', emoji: 'muscle', match: ['move', 'library', 'ex', 'programs', 'program', 'builder', 'bodymap', 'region'] },
   { id: 'nourish', label: 'Nourish', emoji: 'salad', match: ['nourish', 'n', 'mindmap', 'table', 'plate', 'supplements'] },
+  { id: 'labels', label: 'Labels', emoji: 'label', match: ['labels'] },
   { id: 'breathe', label: 'Breathe', emoji: 'lungs', match: ['breathe'] },
   { id: 'sleep', label: 'Sleep', emoji: 'moon', match: ['sleep'] },
   { id: 'garden', label: 'Garden', emoji: 'blossom', match: ['garden'] },
@@ -102,6 +104,7 @@ function page(r: Route): ReactNode {
     case 'table': return <DriTable />;
     case 'plate': return <Plate />;
     case 'supplements': return <Supplements />;
+    case 'labels': return <Labels />;
     case 'breathe': return <Breathe />;
     case 'sleep': return <Sleep />;
     case 'studio': return <Studio />;

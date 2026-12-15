@@ -5,6 +5,7 @@ const GROUPS: [string, string[]][] = [
   ['Dietary Reference Intakes', ['driMacro', 'driCaD', 'dri1997', 'dri1998', 'dri2000', 'dri2001', 'driWater', 'driNaK', 'driEnergy']],
   ['Nutrient fact sheets (NIH Office of Dietary Supplements)', ['vitA', 'vitC', 'vitD', 'vitE', 'vitK', 'thiamin', 'riboflavin', 'niacin', 'pantothenic', 'vitB6', 'biotin', 'folate', 'vitB12', 'choline', 'calcium', 'phosphorus', 'magnesium', 'potassium', 'iron', 'zinc', 'copper', 'manganese', 'selenium', 'iodine', 'chromium', 'molybdenum', 'fluoride', 'omega3']],
   ['Food data & guidelines', ['fdc', 'dga', 'whoSugar', 'icmr', 'efsa', 'andVeg', 'veganB12', 'fdaBiotin']],
+  ['Packaged food & labels', ['ukFop', 'fdaLabel', 'eu1924', 'nutriGrade', 'icmrDgi', 'whoSalt', 'whoTrans', 'fssaiTrans', 'whoNss', 'aspartame', 'mozaffarian', 'malikSsb', 'hallUpf', 'laneUpf', 'heSalt', 'reynoldsFibre', 'mccannColours', 'chassaingEmul', 'sellemEmul', 'efsaTio2', 'tuckerCola', 'hollandsPortion']],
   ['Sports nutrition & energy', ['issnProtein', 'issnCreatine', 'ironAlt', 'mifflin', 'compendium']],
   ['Movement, breath & sleep', ['whoPA', 'hict', 'sigh', 'sleepAdult', 'sleepKids', 'caffeine']],
   ['Artwork', ['fluent']],

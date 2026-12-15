@@ -29,6 +29,16 @@
 - **Supplement guide**: who actually needs what, the best form of each, how to read a label for elemental amounts, and what the evidence says on sports supplements.
 - **109 foods**, coloured 3D pictures, each traceable to its USDA NDB number.
 
+### Labels (packaged food)
+Its own tab in the bottom bar, for the days packaged food is the realistic option.
+- **Label check**: type in the numbers from the back of any pack, per serving or per 100 g. Mojo converts both ways, scales to what you'll actually eat (one serving, two, the whole pack), and gives a verdict: **accept**, **accept, mind the portion**, **limit** or **reject**, with the reasons.
+  - Per 100 g, it uses the UK front-of-pack traffic lights (foods and drinks have separate cut-offs).
+  - Per portion, it compares sugar, saturated fat and sodium with *your* daily limits, which scale with your energy needs. One portion that uses half a day's limit, or any partially hydrogenated oil, is a reject on its own.
+  - It also flags fibre, protein, calcium, iron, vitamin D and B12 sources and estimates Singapore's Nutri-Grade for drinks. You can save the packs you've checked.
+- **The numbers**: accept/reject tables per 100 g and per serving, a worked biscuit example, and the unit conversions (sodium → salt, grams → teaspoons).
+- **What to avoid**, in three tiers (must, should, ideally), each with where it hides on the label, the harm, the long-term effects and the evidence. A "no need to fear" list covers things that sound bad but aren't.
+- **Label tricks**, what front-of-pack claims are legally allowed to mean, swaps, a pantry of barely processed staples and habits for a busy week.
+
 ### Breathe & Sleep
 - Seven breathing patterns (box, cyclic sighing, coherent, 4-7-8, bhramari, alternate nostril, long exhale), each guided by a breathing orb. There's also a meditation timer with singing bowls and a body scan.
 - Sleep tools:
@@ -85,8 +95,8 @@ To host somewhere else, upload the contents of `dist/` to any static host (Netli
 src/
   figure/          3D coach: procedural rig, FK/IK pose engine, animations, avatars, poster painter
   data/            exercises, programs, nutrients (DRIs), foods (generated from USDA SR28), references
-  lib/             workout engine (step builder, timed-session generator), nutrition analysis, audio, router
-  state/           tiny persisted stores (settings, journal, plate, custom workouts)
+  lib/             workout engine (step builder, timed-session generator), nutrition and label analysis, audio, router
+  state/           tiny persisted stores (settings, journal, plate, checked labels, custom workouts)
   components/      Figure, Poster, MindMap, FoodPic, NutrientCard, ui kit …
   pages/           one file per screen
   styles/          global design system + page styles

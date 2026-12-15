@@ -17,6 +17,13 @@ export const EMOJI = {
   blossom: '1f338',
   herb: '1f33f',
   sunflower: '1f33b',
+  label: '1f3f7-fe0f',
+  cookie: '1f36a',
+  stop: '1f6d1',
+  warning: '26a0-fe0f',
+  check: '2705',
+  cart: '1f6d2',
+  search: '1f50d',
 } as const;
 
 /** A Fluent 3D emoji picture (Microsoft, MIT licence), self-hosted. */

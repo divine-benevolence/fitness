@@ -493,6 +493,25 @@ main {
     font-size: 0.6rem;
   }
 }
+@media (max-width: 400px) {
+  /* eight tabs on a narrow phone */
+  .dock {
+    width: calc(100% - 10px);
+    padding: 4px;
+    gap: 0;
+  }
+  .dock a {
+    padding: 5px 0 4px;
+  }
+  .dock a img {
+    width: 25px;
+    height: 25px;
+  }
+  .dock a span {
+    font-size: 0.55rem;
+    letter-spacing: 0;
+  }
+}
 
 /* ---------- surfaces ---------- */
 .card {

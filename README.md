@@ -30,14 +30,14 @@
 - **109 foods**, coloured 3D pictures, each traceable to its USDA NDB number.
 
 ### Labels (packaged food)
-Its own tab in the bottom bar, for the days packaged food is the realistic option.
-- **Label check**: type in the numbers from the back of any pack, per serving or per 100 g. Mojo converts both ways, scales to what you'll actually eat (one serving, two, the whole pack), and gives a verdict: **accept**, **accept, mind the portion**, **limit** or **reject**, with the reasons.
-  - Per 100 g, it uses the UK front-of-pack traffic lights (foods and drinks have separate cut-offs).
-  - Per portion, it compares sugar, saturated fat and sodium with *your* daily limits, which scale with your energy needs. One portion that uses half a day's limit, or any partially hydrogenated oil, is a reject on its own.
-  - It also flags fibre, protein, calcium, iron, vitamin D and B12 sources and estimates Singapore's Nutri-Grade for drinks. You can save the packs you've checked.
-- **The numbers**: accept/reject tables per 100 g and per serving, a worked biscuit example, and the unit conversions (sodium → salt, grams → teaspoons).
-- **What to avoid**, in three tiers (must, should, ideally), each with where it hides on the label, the harm, the long-term effects and the evidence. A "no need to fear" list covers things that sound bad but aren't.
-- **Label tricks**, what front-of-pack claims are legally allowed to mean, swaps, a pantry of barely processed staples and habits for a busy week.
+Its own tab in the bottom bar. Search it, scan it, stamp it.
+- **Find any pack**: search by name, type the barcode, or tap **Scan** to read the barcode with your camera (or from a photo). Product data comes from [Open Food Facts](https://world.openfoodfacts.org), a free, open database of packaged foods. It allows requests straight from the browser, so this works on GitHub Pages with no server and no API key. Crowd-sourced mistakes are caught and flagged: kJ typed as kcal, a sodium of 0 when salt is an ingredient, sugar above total carbs. No pack handy? Load an example, or type a label in.
+- **A real nutrition label** shows the result. You can type into it per 100 g or per serving, and the other column fills itself in. Per-100 g values carry UK traffic-light markers (low, medium, high), and the last column shows what *your* portion uses of *your* day. Ingredient flags are read from the ingredient list: hydrogenated fat, sugar in the top three, refined flour first, synthetic colours, sweeteners, notable additives and ultra-processed (NOVA 4).
+- **A rubber stamp** slams down with the verdict: **Approved**, **Go easy**, **Handle with care** or **Rejected**. *Guess first* hides the stamp until you've made your call, and keeps score.
+- **Your day, in numbers**: a big box of your daily energy, macros, limits (sugar, saturated fat, sodium, trans fat) and 11 vitamins and minerals. It's personalised from the profile used in Nourish and can be scaled to a meal or a snack. Each tile draws in how much the pack on the label uses, and one *number of the day* is highlighted.
+- **Daily 3**: three quick questions a day on your numbers and the label rules, with a streak.
+- **My shelf**: every pack you've checked, stamped, filterable by stamp, and stored in `localStorage`.
+- **What to avoid** (must, should, ideally), with a "no need to fear" list, a cheat sheet of cut-offs, front-of-pack tricks, swaps and pantry staples. The longer explanations sit behind the little **i** buttons.
 
 ### Breathe & Sleep
 - Seven breathing patterns (box, cyclic sighing, coherent, 4-7-8, bhramari, alternate nostril, long exhale), each guided by a breathing orb. There's also a meditation timer with singing bowls and a body scan.
@@ -58,7 +58,7 @@ Its own tab in the bottom bar, for the days packaged food is the realistic optio
   - background aura, grain and reduced motion
   - data export/import
 
-Everything you log stays in your browser's `localStorage`. There is no account, no tracking and no server.
+Everything you log stays in your browser's `localStorage`. There is no account, no tracking and no server. The only outside request is a product search or barcode lookup in Label check, which sends the search words or barcode to Open Food Facts.
 
 ---
 
@@ -95,9 +95,9 @@ To host somewhere else, upload the contents of `dist/` to any static host (Netli
 src/
   figure/          3D coach: procedural rig, FK/IK pose engine, animations, avatars, poster painter
   data/            exercises, programs, nutrients (DRIs), foods (generated from USDA SR28), references
-  lib/             workout engine (step builder, timed-session generator), nutrition and label analysis, audio, router
+  lib/             workout engine (step builder, timed-session generator), nutrition and label analysis, Open Food Facts client, barcode reader, audio, router
   state/           tiny persisted stores (settings, journal, plate, checked labels, custom workouts)
-  components/      Figure, Poster, MindMap, FoodPic, NutrientCard, ui kit …
+  components/      Figure, Poster, MindMap, FoodPic, NutrientCard, ui kit, labels/ (Label check pieces) …
   pages/           one file per screen
   styles/          global design system + page styles
 scripts/build-foods.mjs   regenerates src/data/foods.generated.ts and public/food/ (npm run data:foods)

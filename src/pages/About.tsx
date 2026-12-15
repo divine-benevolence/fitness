@@ -38,7 +38,7 @@ export default function About() {
               <b>Nutrition numbers</b> are the official Dietary Reference Intakes; food values are from the USDA’s Standard Reference database (SR28). Every nutrient page links its sources so you can check them yourself.
             </li>
             <li>
-              <b>Your data stays here.</b> No account, no tracking, no server. Everything you log is stored in this browser; export a backup from the Studio.
+              <b>Your data stays here.</b> No account, no tracking, no server. Everything you log is stored in this browser; export a backup from the Studio. The one outside request: when you search or scan a product in Label check, the search words or barcode go to Open Food Facts — nothing about you.
             </li>
           </ul>
         </div>
@@ -80,6 +80,8 @@ export default function About() {
           <ul>
             <li>Food and interface pictures: Fluent Emoji 3D by Microsoft (MIT licence). Foods without an emoji are drawn procedurally.</li>
             <li>Food composition: USDA National Nutrient Database for Standard Reference, Release 28 (public domain).</li>
+            <li>Packaged-food data in Label check: Open Food Facts contributors (Open Database License); product photos CC BY-SA.</li>
+            <li>Barcode reading: barcode-detector and zxing-wasm (MIT), a WebAssembly port of ZXing-C++ (Apache 2.0).</li>
             <li>Typefaces: Fraunces, Instrument Serif, Syne, Unbounded, Space Grotesk, Outfit, Manrope, Inter, DM Sans, Atkinson Hyperlegible, JetBrains Mono — SIL Open Font License, via Fontsource.</li>
             <li>3D rendering: three.js (MIT). Interface: React (MIT).</li>
             <li>All sound is synthesised in your browser.</li>

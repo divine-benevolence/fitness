@@ -142,6 +142,8 @@ export type Lens = 'portion' | 'pack';
 
 export interface Row {
   key: RowKey;
+  /** The label field it was read from (sugar may come from total or added sugars). */
+  src: FieldKey;
   label: string;
   unit: string;
   per100: number | null;
@@ -195,6 +197,34 @@ const LABEL: Record<RowKey, [string, string]> = {
 
 export const pctOf = (v: number) => `${Math.round(v * 100)}%`;
 
+/** One label field in every column: per 100 g, per serving, your portion and the whole pack. */
+export function amounts(inp: LabelInput, k: FieldKey | MicroKey) {
+  const serving = inp.serving && inp.serving > 0 ? inp.serving : null;
+  const packN = inp.servingsPerPack && inp.servingsPerPack > 0 ? inp.servingsPerPack : null;
+  let x: number | null = inp.v[k] ?? null;
+  if (x !== null && Number.isNaN(x)) x = null;
+  if (x !== null && k === 'sodium' && inp.saltMode) x = x / SALT_PER_MG_SODIUM; // salt g → sodium mg
+  const per100 = x === null ? null : inp.basis === '100g' ? x : serving ? (x / serving) * 100 : null;
+  const perServing = x === null ? null : inp.basis === 'serving' ? x : serving ? (x * serving) / 100 : null;
+  return {
+    per100,
+    serving: perServing,
+    portion: perServing === null ? null : perServing * Math.max(0, inp.eaten || 0),
+    pack: perServing === null || !packN ? null : perServing * packN,
+  };
+}
+
+/** Switch which column the numbers are typed into, converting what's there (needs a serving size). */
+export function switchBasis(inp: LabelInput, basis: Basis): LabelInput {
+  if (inp.basis === basis) return inp;
+  const s = inp.serving && inp.serving > 0 ? inp.serving : null;
+  if (!s) return { ...inp, basis };
+  const f = basis === '100g' ? 100 / s : s / 100;
+  const v: LabelInput['v'] = {};
+  for (const [k, x] of Object.entries(inp.v)) if (typeof x === 'number' && !Number.isNaN(x)) v[k as FieldKey] = Math.round(x * f * 100) / 100;
+  return { ...inp, basis, v };
+}
+
 export function analyse(inp: LabelInput, p: Profile): Analysis {
   const b = budgets(p);
   const serving = inp.serving && inp.serving > 0 ? inp.serving : null;
@@ -206,7 +236,7 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
   const raw = (k: FieldKey | MicroKey): number | null => {
     const x = inp.v[k];
     if (x === undefined || x === null || Number.isNaN(x)) return null;
-    if (k === 'sodium' && inp.saltMode) return x / SALT_PER_MG_SODIUM / 1000; // salt g → sodium mg
+    if (k === 'sodium' && inp.saltMode) return x / SALT_PER_MG_SODIUM; // salt g → sodium mg
     return x;
   };
   const to100 = (x: number | null) => (x === null ? null : inp.basis === '100g' ? x : serving ? (x / serving) * 100 : null);
@@ -237,7 +267,7 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
     const r = raw(src);
     if (r === null) return null;
     const [label, unit] = LABEL[key];
-    const row: Row = { key, label, unit, per100: to100(r), portion: portionOf(r), pack: packOf(r), lens: {}, share: {}, judged: opts.judged, positive: opts.positive, note: opts.note };
+    const row: Row = { key, src, label, unit, per100: to100(r), portion: portionOf(r), pack: packOf(r), lens: {}, share: {}, judged: opts.judged, positive: opts.positive, note: opts.note };
     if (row.per100 !== null && opts.per100) row.l100 = opts.per100(row.per100);
     if (opts.budget) {
       for (const lens of ['portion', 'pack'] as Lens[]) {
@@ -286,7 +316,7 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
     const halfDay = new Set<RowKey>();
     if (inp.flags.pho) {
       hard = true;
-      reasons.push('Partially hydrogenated oil / vanaspati means industrial trans fat — no safe amount.');
+      reasons.push('Hydrogenated fat / vanaspati — trans fat');
     }
     for (const r of rows) {
       if (!r.judged) continue;
@@ -297,17 +327,19 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
       if (sh !== undefined && sh >= HALF_DAY) {
         hard = true;
         halfDay.add(r.key);
-        reasons.push(`${r.label}: ${lens === 'pack' ? 'the whole pack' : 'this portion'} uses ${pctOf(sh)} of your daily limit.`);
+        reasons.push(`${r.label}: ${pctOf(sh)} of your day in ${lens === 'pack' ? 'the pack' : 'one go'}`);
       }
     }
     for (const r of reds) {
       if (halfDay.has(r.key)) continue;
-      if (r.key === 'transFat') reasons.push('Trans fat above 2% of the fat — over the WHO limit.');
-      else if (r.l100 === 'high' && r.lens[lens] === 'high') reasons.push(`${r.label} is high both per 100 g and per ${lens === 'pack' ? 'pack' : 'portion'}.`);
-      else if (r.l100 === 'high') reasons.push(`${r.label} is high per 100 ${inp.kind === 'drink' ? 'ml' : 'g'} — the food itself is rich in it, even if one serving looks moderate.`);
-      else reasons.push(`${r.label}: ${lens === 'pack' ? 'the whole pack' : 'your portion'} is a big share of your day.`);
+      const per = `per 100 ${inp.kind === 'drink' ? 'ml' : 'g'}`;
+      if (r.key === 'transFat') reasons.push('Trans fat over the WHO limit');
+      else if (r.l100 === 'high' && r.lens[lens] === 'high') reasons.push(`${r.label} high ${per} and per ${lens === 'pack' ? 'pack' : 'portion'}`);
+      else if (r.l100 === 'high') reasons.push(`${r.label} high ${per}`);
+      else reasons.push(`${r.label}: ${pctOf(r.share[lens] ?? 0)} of your day in ${lens === 'pack' ? 'the pack' : 'one go'}`);
     }
     const verdict: Verdict = hard || reds.length >= 2 ? 'reject' : reds.length === 1 ? 'limit' : ambers.length >= 2 ? 'okay' : 'good';
+    if (verdict === 'okay') reasons.push(`Medium: ${ambers.map((r) => r.label.toLowerCase()).join(', ')}`);
     return { verdict, reds, ambers, reasons: [...new Set(reasons)] };
   };
 
@@ -315,17 +347,17 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
   const goods: string[] = [];
   const fib = byKey.fiber;
   if (fib?.per100 !== null && fib?.per100 !== undefined) {
-    if (fib.per100 >= 6) goods.push(`High fibre (${fmt(fib.per100)} g per 100 ${inp.kind === 'drink' ? 'ml' : 'g'})`);
-    else if (fib.per100 >= 3) goods.push(`Source of fibre (${fmt(fib.per100)} g per 100 ${inp.kind === 'drink' ? 'ml' : 'g'})`);
+    if (fib.per100 >= 6) goods.push('High fibre');
+    else if (fib.per100 >= 3) goods.push('Source of fibre');
   }
   const prot = byKey.protein;
   const kcal100 = byKey.energy?.per100;
   if (prot?.per100 && kcal100 && kcal100 > 0) {
     const e = (prot.per100 * 4) / kcal100;
-    if (e >= 0.2) goods.push(`High protein (${pctOf(e)} of its energy)`);
-    else if (e >= 0.12) goods.push(`Source of protein (${pctOf(e)} of its energy)`);
+    if (e >= 0.2) goods.push('High protein');
+    else if (e >= 0.12) goods.push('Source of protein');
   }
-  if (inp.flags.wholeFirst) goods.push('Whole food is the first ingredient');
+  if (inp.flags.wholeFirst) goods.push('Whole food first');
 
   const micros: Analysis['micros'] = [];
   for (const m of MICROS) {
@@ -333,9 +365,7 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
     if (amt === null || amt <= 0) continue;
     const share = amt / b.micro[m.key];
     micros.push({ key: m.key, label: m.label, unit: m.unit, amount: amt, share });
-    const name = m.label.replace(/^\w/, (c) => c.toLowerCase());
-    if (share >= 0.2) goods.push(`Excellent source of ${name} (${pctOf(share)} of your day)`);
-    else if (share >= 0.1) goods.push(`Good source of ${name} (${pctOf(share)} of your day)`);
+    if (share >= 0.1) goods.push(`${m.label} ${pctOf(share)}`);
   }
 
   const notes: Analysis['notes'] = [];
@@ -379,13 +409,10 @@ export function analyse(inp: LabelInput, p: Profile): Analysis {
   };
 }
 
-function fmt(v: number) {
-  return v >= 10 ? Math.round(v).toString() : (Math.round(v * 10) / 10).toString();
-}
-
-export const VERDICT: Record<Verdict, { title: string; sub: string; emoji: 'check' | 'warning' | 'stop'; tone: string }> = {
-  good: { title: 'Accept', sub: 'An everyday pick', emoji: 'check', tone: 'good' },
-  okay: { title: 'Accept, mind the portion', sub: 'Fine in moderation — a couple of ambers add up', emoji: 'check', tone: 'okay' },
-  limit: { title: 'Limit', sub: 'One red — keep it small and not daily', emoji: 'warning', tone: 'warn' },
-  reject: { title: 'Reject', sub: 'Put it back — or keep it a rare treat', emoji: 'stop', tone: 'bad' },
+/** The stamp: a word you can read across the room, and one line of meaning. */
+export const VERDICT: Record<Verdict, { title: string; stamp: string[]; sub: string; emoji: 'check' | 'warning' | 'stop'; tone: string }> = {
+  good: { title: 'Approved', stamp: ['Approved'], sub: 'An everyday pick', emoji: 'check', tone: 'good' },
+  okay: { title: 'Go easy', stamp: ['Go easy'], sub: 'Fine in a normal portion — the mediums add up', emoji: 'check', tone: 'okay' },
+  limit: { title: 'Handle with care', stamp: ['Handle', 'with care'], sub: 'One red — keep it small and not daily', emoji: 'warning', tone: 'warn' },
+  reject: { title: 'Rejected', stamp: ['Rejected'], sub: 'Put it back — or keep it a rare treat', emoji: 'stop', tone: 'bad' },
 };

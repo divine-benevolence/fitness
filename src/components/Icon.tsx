@@ -30,6 +30,10 @@ const P: Record<string, string> = {
   flame: 'M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2 1-3.6 1-3.6S9 11 11 11c0-4 1-9 1-9z',
   fullscreen: 'M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z',
   grip: 'M8 5h2v2H8zm6 0h2v2h-2zM8 11h2v2H8zm6 0h2v2h-2zM8 17h2v2H8zm6 0h2v2h-2z',
+  barcode: 'M2 4h2v16H2zm3.5 0h1v16h-1zM8 4h2v16H8zm3.5 0h1v16h-1zM14 4h3v16h-3zm4.5 0h1v16h-1zM21 4h1.5v16H21z',
+  bolt: 'M13 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z',
+  image: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v10.6l4-4.1 3 3 4-5 3 3.7V6zm4 1.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
+  shelf: 'M3 19h18v2H3zM4 11h3v7H4zm4.5-4h3v11h-3zM13 9h3v9h-3zm4.6-.8 2.9-.8 2.4 9.7-2.9.7z',
 };
 
 export function Icon({ name, size = 20, className }: { name: keyof typeof P | string; size?: number; className?: string }) {

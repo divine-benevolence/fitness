@@ -11,7 +11,7 @@ const PATHS = [
   { href: '#plate', emoji: 'salad' as const, title: 'Plate check', text: 'Enter what you eat in a day; see exactly what is missing and what to add.' },
   { href: '#table', emoji: 'seedling' as const, title: 'The full table', text: 'Every requirement for every age, male and female, with upper limits. Copy or print.' },
   { href: '#supplements', emoji: 'herb' as const, title: 'Supplement guide', text: 'Which form to buy — glycinate or oxide? D3 or D2? — and who actually needs what.' },
-  { href: '#labels', emoji: 'label' as const, title: 'Label check', text: 'Accept or reject any packaged food: cut-offs per serving and per 100 g, and what to avoid.' },
+  { href: '#labels', emoji: 'label' as const, title: 'Label check', text: 'Search or scan any pack and get it stamped against your own daily numbers.' },
 ];
 
 export default function Nourish() {

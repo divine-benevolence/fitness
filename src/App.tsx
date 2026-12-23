@@ -125,6 +125,11 @@ function NotFound() {
   );
 }
 
+/** public/footbar.js adds the rest of the bar beside the feedback link. */
+const mountBar = (el: HTMLElement | null) => {
+  if (el) (window as unknown as { GuideFoot?: { mount(root: HTMLElement): void } }).GuideFoot?.mount(el);
+};
+
 export function App() {
   const s = useSettings();
   const r = useRoute();
@@ -159,7 +164,7 @@ export function App() {
         </Suspense>
       </main>
       {!immersive && (
-        <footer className="sitefoot">
+        <footer className="sitefoot" ref={mountBar}>
           <a
             className="btn"
             href={`https://github.com/divine-benevolence/fitness/issues/new?title=${encodeURIComponent(`Feedback: ${r.name}`)}&body=${encodeURIComponent(`Page: ${window.location.href}\n\nWhat is wrong, unclear or missing?\n\n`)}`}

@@ -414,6 +414,8 @@ main {
 
 .sitefoot {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
   justify-content: center;
   margin-top: -40px;
   padding: 0 20px calc(var(--dock-h) + 50px);

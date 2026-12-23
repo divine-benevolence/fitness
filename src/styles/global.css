@@ -412,6 +412,13 @@ main {
   }
 }
 
+.sitefoot {
+  display: flex;
+  justify-content: center;
+  margin-top: -40px;
+  padding: 0 20px calc(var(--dock-h) + 50px);
+}
+
 .dock {
   position: fixed;
   left: 50%;

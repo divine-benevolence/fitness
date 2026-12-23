@@ -159,6 +159,18 @@ export function App() {
         </Suspense>
       </main>
       {!immersive && (
+        <footer className="sitefoot">
+          <a
+            className="btn"
+            href={`https://github.com/divine-benevolence/fitness/issues/new?title=${encodeURIComponent(`Feedback: ${r.name}`)}&body=${encodeURIComponent(`Page: ${window.location.href}\n\nWhat is wrong, unclear or missing?\n\n`)}`}
+            target="_blank"
+            rel="noopener"
+          >
+            Give feedback on this page
+          </a>
+        </footer>
+      )}
+      {!immersive && (
         <nav className="dock" aria-label="Main">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'on' : ''} aria-current={active === n.id ? 'page' : undefined}>

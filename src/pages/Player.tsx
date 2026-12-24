@@ -9,6 +9,7 @@ import { AMBIENTS, audio, buzz, cue, keepAwake, speak, startAmbient, type Ambien
 import { clock as fmtClock, minutes } from '../lib/format';
 import { go } from '../lib/router';
 import { buildSteps, kcal, SECTION_LABEL, type Step, type Workout } from '../lib/workout';
+import { SQUAT_IDS } from '../lib/tens';
 import { logDay, workouts } from '../state/data';
 import { patch, useSettings } from '../state/settings';
 
@@ -54,7 +55,7 @@ function Session({ w }: { w: Workout }) {
   const [feel, setFeel] = useState<number | null>(null);
 
   // timing — kept in refs so the 3D clock can read it every frame without re-rendering
-  const t = useRef({ base: 0, resumed: 0, worked: 0, lastWhole: -1, said: new Set<string>() });
+  const t = useRef({ base: 0, resumed: 0, worked: 0, strength: 0, squats: 0, lastWhole: -1, said: new Set<string>() });
   const playingRef = useRef(false);
   const elapsed = useCallback(() => {
     const r = t.current;
@@ -132,7 +133,7 @@ function Session({ w }: { w: Workout }) {
     const planned = steps.reduce((a, x) => a + (x.kind === 'work' ? x.seconds : 0), 0) || 1;
     const burned = Math.round(kcal(steps, kg) * Math.min(1, secs / planned));
     result.current = { logged: true, kcal: burned };
-    if (secs >= 20) logDay((d) => ({ ...d, workouts: [...d.workouts, { id: w.id, name: w.name, seconds: secs, kcal: burned, at: new Date().toISOString() }] }));
+    if (secs >= 20) logDay((d) => ({ ...d, workouts: [...d.workouts, { id: w.id, name: w.name, seconds: secs, kcal: burned, at: new Date().toISOString(), strength: Math.round(t.current.strength), squats: Math.round(t.current.squats) }] }));
   }, [w, steps, kg]);
 
   const next = useCallback(() => {
@@ -164,7 +165,12 @@ function Session({ w }: { w: Workout }) {
     const loop = () => {
       raf = requestAnimationFrame(loop);
       const now = performance.now();
-      if (playingRef.current && step.kind === 'work') t.current.worked += (now - lastNow) / 1000;
+      if (playingRef.current && step.kind === 'work') {
+        const dt = (now - lastNow) / 1000;
+        t.current.worked += dt;
+        if (step.ex.category === 'strength' || step.ex.category === 'core') t.current.strength += dt;
+        if (SQUAT_IDS.includes(step.ex.id)) t.current.squats += (dt * tempo) / repSeconds(step.ex);
+      }
       lastNow = now;
       const el = elapsed();
       const left = dur - el;
@@ -191,7 +197,7 @@ function Session({ w }: { w: Workout }) {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [started, finished, step, dur, idx, next, elapsed, say, s.autoAdvance, waiting]);
+  }, [started, finished, step, dur, idx, next, elapsed, say, s.autoAdvance, waiting, tempo]);
 
   // ---------- environment: wake lock, ambient, keys ----------
   useEffect(() => {
@@ -506,7 +512,7 @@ function Session({ w }: { w: Workout }) {
               <a className="btn primary" href="#garden">
                 See your Garden
               </a>
-              <button className="btn" onClick={() => { setFinished(false); t.current.worked = 0; result.current = { logged: false, kcal: 0 }; t.current.said.clear(); goTo(0); setPlay(true); }}>
+              <button className="btn" onClick={() => { setFinished(false); t.current.worked = t.current.strength = t.current.squats = 0; result.current = { logged: false, kcal: 0 }; t.current.said.clear(); goTo(0); setPlay(true); }}>
                 <Icon name="restart" /> Again
               </button>
               <a className="btn ghost" href="#move">

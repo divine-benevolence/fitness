@@ -24,10 +24,11 @@ const Breathe = lazy(() => import('./pages/Breathe'));
 const Sleep = lazy(() => import('./pages/Sleep'));
 const Studio = lazy(() => import('./pages/Studio'));
 const Garden = lazy(() => import('./pages/Garden'));
+const Tens = lazy(() => import('./pages/Tens'));
 const About = lazy(() => import('./pages/About'));
 
 const NAV: { id: string; label: string; emoji: keyof typeof EMOJI; match: string[] }[] = [
-  { id: 'today', label: 'Today', emoji: 'sunflower', match: ['today'] },
+  { id: 'today', label: 'Today', emoji: 'sunflower', match: ['today', 'tens'] },
   { id: 'move', label: 'Move', emoji: 'muscle', match: ['move', 'library', 'ex', 'programs', 'program', 'builder', 'bodymap', 'region'] },
   { id: 'nourish', label: 'Nourish', emoji: 'salad', match: ['nourish', 'n', 'mindmap', 'table', 'plate', 'supplements'] },
   { id: 'labels', label: 'Labels', emoji: 'label', match: ['labels'] },
@@ -105,10 +106,11 @@ function page(r: Route): ReactNode {
     case 'plate': return <Plate />;
     case 'supplements': return <Supplements />;
     case 'labels': return <Labels />;
-    case 'breathe': return <Breathe />;
+    case 'breathe': return <Breathe to={r.query.get('to')} />;
     case 'sleep': return <Sleep />;
     case 'studio': return <Studio />;
     case 'garden': return <Garden />;
+    case 'tens': return <Tens focus={r.query.get('s')} />;
     case 'about': return <About />;
     default: return <NotFound />;
   }
@@ -152,6 +154,7 @@ export function App() {
             <span>Mojo</span>
           </a>
           <nav className="toplinks" aria-label="Quick links">
+            <a href="#tens">10 S’s</a>
             <a href="#programs">Programs</a>
             <a href="#plate">Plate check</a>
             <a href="#about">About</a>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
+import { TenCard } from '../components/Tens';
 import { ExtLink, PageHead } from '../components/ui';
 import { NUT_BY_ID, target, upper } from '../data/nutrients';
 import { REFS } from '../data/refs';
@@ -54,6 +55,8 @@ export default function Supplements() {
         }
         lede="Food first — but some nutrients are genuinely hard on a vegetarian diet. Here is who needs what, the form that works best (glycinate or oxide? D3 or D2?), and how to read a label."
       />
+
+      <TenCard id="supplements" linked />
 
       {TIERS.map((t) => (
         <section key={t.title} className="section">

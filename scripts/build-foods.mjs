@@ -182,7 +182,7 @@ for (const [group, id, name, ndb, pic, serving, vegan, extra = {}] of FOODS) {
 }
 
 // UI pictures used elsewhere in the site
-for (const code of ['1f4aa', '1f957', '1f9d8', '1f6cc', '1f4a7', '1f319', '1f3c3', '1f525', '1f331', '1f338', '1f33f', '1f9e0', '1fac1', '2764-fe0f', '1f34e', '1f966', '1f955', '1f951', '1fad8', '1f95b', '1f9c0', '1f3f7-fe0f', '1f36a', '1f6d1', '26a0-fe0f', '2705', '1f6d2', '1f50d']) {
+for (const code of ['1f4aa', '1f957', '1f9d8', '1f6cc', '1f4a7', '1f319', '1f3c3', '1f525', '1f331', '1f338', '1f33f', '1f9e0', '1fac1', '2764-fe0f', '1f34e', '1f966', '1f955', '1f951', '1fad8', '1f95b', '1f9c0', '1f3f7-fe0f', '1f36a', '1f6d1', '26a0-fe0f', '2705', '1f6d2', '1f50d', '1f31e', '1f9b5', '1f3cb-fe0f', '1f48a', '1f91d', '1f939', '1f64f']) {
   const file = `${code}.webp`;
   if (existsSync(join(emojiDir, file)) && !copied.has(file)) {
     copyFileSync(join(emojiDir, file), join(root, 'public', 'food', file));

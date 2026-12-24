@@ -298,6 +298,22 @@ export const PROGRAMS: (Workout & ProgramMeta)[] = [
   },
   {
     ...W({
+      id: 'squat-snack',
+      name: 'Squat Snack',
+      emoji: '🦵',
+      blurb: 'Thirty squats in three easy sets of ten, with a short warm-up and stretch. Small enough to fit between two meetings.',
+      focus: ['quads', 'glutes', 'adductors'] as Region[],
+      level: 1,
+      warmup: [t('march', 30), t('hip-circles', 20)],
+      main: [r('squat', 10), r('sumo-squat', 10), r('squat', 10)],
+      cooldown: [t('quad-stretch', 20), t('calf-stretch', 20)],
+      restBetween: 20,
+    }),
+    group: 'Everyday',
+    hue: '#3f8ce0',
+  },
+  {
+    ...W({
       id: 'bedtime',
       name: 'Bedtime Unwind',
       emoji: '🌙',

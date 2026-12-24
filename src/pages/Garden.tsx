@@ -1,4 +1,5 @@
 import { Flower } from '../components/Flower';
+import { TenStrip } from '../components/Tens';
 import { PageHead, Stepper } from '../components/ui';
 import { minutes, num, todayKey } from '../lib/format';
 import { emptyDay, journal, logDay, petals, streak } from '../state/data';
@@ -96,6 +97,11 @@ export default function Garden() {
           </div>
         </div>
       </div>
+
+      <section className="section">
+        <h2 className="h2">Today’s 10 S’s</h2>
+        <TenStrip />
+      </section>
 
       <section className="section">
         <h2 className="h2">Twelve weeks</h2>

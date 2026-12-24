@@ -12,7 +12,7 @@
 - **The player** has voice cues, beeps, a halfway call and a 3-2-1 countdown. The timer can flash as an edge glow, a full screen or a ring pulse. There's also tempo control, mirror mode, a seekable timeline and a screen wake lock. Music comes from built-in ambient beds (drone, rain, waves, pulse) or one tap to open your own Spotify, Apple Music or YouTube Music.
 - **The body explorer**: tap a muscle on the 3D figure to see the exercises that train it, or start a quick session for that area.
 - **69 bodyweight exercises**, each with cues, common mistakes, easier and harder variations, MET values and the muscles worked. You can watch any of them at 0.5×–1.25× speed, from any angle.
-- **33 programs**, including the classic 7-minute HICT circuit (Klika & Jordan, ACSM 2013). Every program starts with a warm-up and ends with a cool-down.
+- **34 programs**, including the classic 7-minute HICT circuit (Klika & Jordan, ACSM 2013). Every program starts with a warm-up and ends with a cool-down.
 - **A builder**: pick exercises and set reps or time, sets and rests per move; Mojo can add an auto warm-up and cool-down.
 - **A movement mind map** that grows from the body to regions to muscles to exercises, each drawn as a moving picture.
 
@@ -47,6 +47,24 @@ Its own tab in the bottom bar. Search it, scan it, stamp it.
   - a caffeine-half-life curve against your bedtime
   - a wind-down checklist
   - a sleep log
+
+### The 10 S's
+Sleep, sunlight, squats, strength training, supplements, socialization, skillset, savor, stress control and stillness, on one page (`#tens`) with a ten-part dial and a seven-day view. The dial also sits on Today and in the Garden. Where each one lives:
+
+| S | Where it fits | How it gets ticked |
+| --- | --- | --- |
+| Sleep | Sleep | From the sleep log: 7 h for adults, more for younger ages |
+| Sunlight | Sleep | Minutes of daylight, goal 10 |
+| Squats | Move, plus the *Squat Snack* program | Reps from classes count themselves; add your own sets. Goal 10, 30, 50 or 100 |
+| Strength training | Move | Training today, or two strength days in the last seven (the WHO minimum), so rest days don't cost you |
+| Supplements | Supplement guide | One tap: took mine, or none needed |
+| Socialization | The 10 S's page | One tap, plus a link to invite someone to a class |
+| Skillset | Move | Name something new and awkward; 15 minutes of practice |
+| Savor | Breathe | Three things you're grateful for; an earlier one comes back to you each day |
+| Stress control | Breathe | 5 minutes of paced breathing |
+| Stillness | Breathe | 5 minutes on the meditation timer |
+
+Each card says why it is on the list and links its source.
 
 ### Garden & Studio
 - **Garden**: each day becomes a flower with one petal each for move, nourish, breathe and sleep. You also get streaks, a 12-week view, water and mood tracking, and your session history.

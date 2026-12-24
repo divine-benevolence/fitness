@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { TenCard } from '../components/Tens';
 import { Emoji, ExtLink, PageHead, Seg } from '../components/ui';
 import { REFS } from '../data/refs';
 import { hm, num, todayKey } from '../lib/format';
@@ -258,6 +259,9 @@ export default function Sleep() {
             {today?.sleep ? <><Icon name="check" size={16} /> Saved — update</> : 'Save to Garden'}
           </button>
         </div>
+      </div>
+      <div className="section">
+        <TenCard id="sunlight" linked />
       </div>
     </div>
   );

@@ -2660,3 +2660,220 @@ table.dri .group-row th {
 .pl-ask .row {
   flex-wrap: wrap;
 }
+
+/* ---------- the 10 S's ---------- */
+.ten-dial .num {
+  font-size: 30px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.ten-dial-of {
+  font-size: 8px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+.ten-dial circle {
+  transition: stroke-dasharray 0.6s var(--ease);
+}
+.ten-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+.ten-strip ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+}
+.ten-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.ten-chip:hover {
+  border-color: var(--c);
+}
+.ten-chip.done {
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  border-color: color-mix(in srgb, var(--c) 50%, transparent);
+}
+.ten-chip span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.ten-chip small {
+  font-size: 0.76rem;
+}
+.tens-top,
+.ten-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.tens-top {
+  align-items: stretch;
+}
+.tens-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+.tens-today > div {
+  flex: 1 1 220px;
+}
+.tens-week {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.tens-week th {
+  padding: 3px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.tens-week th.today {
+  color: var(--accent);
+}
+.tens-week tbody th {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tens-week tbody th img {
+  display: inline-block;
+  vertical-align: -4px;
+  margin-right: 4px;
+}
+.tens-week td i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  background: linear-gradient(to top, color-mix(in srgb, var(--c) 55%, transparent) calc(var(--v) * 100%), transparent 0);
+}
+.tens-week td i.full {
+  background: var(--c);
+  border-color: transparent;
+}
+.tens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.ten-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  border-top: 4px solid var(--c);
+}
+.ten-card p {
+  margin: 0;
+}
+.ten-card header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ten-card header > div {
+  flex: 1;
+}
+.ten-card header .h3 {
+  margin: 2px 0 0;
+}
+.ten-card .stepper {
+  justify-self: start;
+}
+.ten-card .row:empty {
+  display: none;
+}
+.ten-card .toggle {
+  padding: 0;
+}
+.ten-tag {
+  color: var(--muted);
+}
+.ten-tick {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--line2);
+  color: transparent;
+  transition: background 0.3s, transform 0.4s var(--spring);
+}
+.ten-tick.on {
+  background: var(--c);
+  border: 0;
+  color: #111;
+  transform: scale(1.08);
+}
+.ten-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.ten-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--v) * 100%);
+  border-radius: 99px;
+  background: var(--c);
+  transition: width 0.5s var(--ease);
+}
+.ten-card summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.ten-card details p {
+  margin-top: 8px;
+}
+@media (min-width: 1072px) {
+  /* three columns: the tenth card takes the last row */
+  .tens-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 900px) {
+  .tens-top,
+  .ten-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .ten-strip {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .ten-strip ul {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ten-chip {
+    padding: 8px;
+    gap: 7px;
+    font-size: 0.88rem;
+  }
+}

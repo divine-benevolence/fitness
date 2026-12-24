@@ -8,6 +8,7 @@ const GROUPS: [string, string[]][] = [
   ['Packaged food & labels', ['ukFop', 'fdaLabel', 'eu1924', 'nutriGrade', 'icmrDgi', 'whoSalt', 'whoTrans', 'fssaiTrans', 'whoNss', 'aspartame', 'mozaffarian', 'malikSsb', 'hallUpf', 'laneUpf', 'heSalt', 'reynoldsFibre', 'mccannColours', 'chassaingEmul', 'sellemEmul', 'efsaTio2', 'tuckerCola', 'hollandsPortion']],
   ['Sports nutrition & energy', ['issnProtein', 'issnCreatine', 'ironAlt', 'mifflin', 'compendium']],
   ['Movement, breath & sleep', ['whoPA', 'hict', 'sigh', 'sleepAdult', 'sleepKids', 'caffeine']],
+  ['The 10 S’s: light, squats, people, skill, gratitude & stillness', ['daylight', 'whoUv', 'squatBreaks', 'socialTies', 'newSkill', 'blessings', 'gratitudeBrain', 'meditation']],
   ['Artwork', ['fluent']],
 ];
 

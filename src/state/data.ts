@@ -12,15 +12,30 @@ export interface DoneWorkout {
   kcal: number;
   at: string;
   feel?: number;
+  /** Seconds of strength and core work actually done */
+  strength?: number;
+  /** Squat reps actually done */
+  squats?: number;
 }
 export interface DayLog {
   workouts: DoneWorkout[];
+  /** Paced breathing and meditation together */
   breathMin: number;
+  /** The meditation part of breathMin */
+  stillMin?: number;
   water: number;
   sleep?: { bed: string; wake: string; hours: number; quality?: number };
   mood?: number;
   plate?: boolean;
   note?: string;
+  // the 10 S's
+  sun?: number;
+  squats?: number;
+  trained?: boolean;
+  supps?: boolean;
+  social?: boolean;
+  skillMin?: number;
+  savor?: string[];
 }
 export const emptyDay = (): DayLog => ({ workouts: [], breathMin: 0, water: 0 });
 
@@ -29,6 +44,13 @@ export const journal = createStore<Record<string, DayLog>>('journal', {});
 export function logDay(fn: (d: DayLog) => DayLog, key = todayKey()) {
   journal.set((j) => ({ ...j, [key]: fn({ ...emptyDay(), ...(j[key] ?? {}) }) }));
 }
+
+/** Choices behind the 10 S's: the daily squat goal and the skill being learned. */
+export interface TensPrefs {
+  squatGoal: number;
+  skill: string;
+}
+export const tensPrefs = createStore<TensPrefs>('tens', { squatGoal: 30, skill: '' }, (saved, init) => ({ ...init, ...saved }));
 
 /** Petals of a day: move, nourish, breathe, sleep — each 0..1. */
 export function petals(d: DayLog | undefined) {

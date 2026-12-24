@@ -3,6 +3,7 @@ import { Figure } from '../components/Figure';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { Icon } from '../components/Icon';
 import { SessionMaker } from '../components/SessionMaker';
+import { TenCard } from '../components/Tens';
 import { PageHead } from '../components/ui';
 import { EXERCISES, exercisesFor } from '../data/exercises';
 import { PROGRAMS } from '../data/programs';
@@ -77,6 +78,11 @@ export default function Move({ region }: { region?: string }) {
       </PageHead>
 
       <SessionMaker />
+
+      <div className="section ten-pair">
+        <TenCard id="squats" linked />
+        <TenCard id="skillset" linked />
+      </div>
 
       <section className="section">
         <div className="section-head">

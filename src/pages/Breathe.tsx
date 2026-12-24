@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { TenCard } from '../components/Tens';
 import { Emoji, ExtLink, PageHead, Seg, Toggle } from '../components/ui';
 import { REFS } from '../data/refs';
 import { AMBIENTS, audio, bowl, buzz, keepAwake, speak, startAmbient, tone, type Ambient } from '../lib/audio';
@@ -38,7 +39,7 @@ const SCAN = [
   'Rest in the whole body breathing.',
 ];
 
-export default function Breathe() {
+export default function Breathe({ to }: { to?: string | null }) {
   const [pat, setPat] = useState(PATTERNS[0]);
   const [mins, setMins] = useState(3);
   const [running, setRunning] = useState(false);
@@ -48,6 +49,13 @@ export default function Breathe() {
   const [t, setT] = useState(0);
   const start = useRef(0);
   const lastPhase = useRef(-1);
+
+  useEffect(() => {
+    if (!to) return;
+    // after the router's own scroll-to-top
+    const id = setTimeout(() => document.getElementById(to)?.scrollIntoView({ block: 'center' }), 60);
+    return () => clearTimeout(id);
+  }, [to]);
 
   const cycle = pat.phases.reduce((a, p) => a + p.secs, 0);
   const total = mins * 60;
@@ -192,6 +200,9 @@ export default function Breathe() {
         </div>
       </div>
       <Meditation />
+      <div className="section">
+        <TenCard id="savor" linked />
+      </div>
     </div>
   );
 }
@@ -237,7 +248,7 @@ function Meditation() {
         setTimeout(() => bowl(196, 0.3), 2600);
         setRunning(false);
         setLine('Gently return. Notice how you feel.');
-        logDay((d) => ({ ...d, breathMin: d.breathMin + mins }));
+        logDay((d) => ({ ...d, breathMin: d.breathMin + mins, stillMin: (d.stillMin ?? 0) + mins }));
       }
     }, 250);
     return () => {
@@ -249,7 +260,7 @@ function Meditation() {
 
   return (
     <section className="section">
-      <div className="card pad meditate">
+      <div className="card pad meditate" id="meditate">
         <div>
           <p className="eyebrow">
             <Emoji name="lotus" size={22} /> Meditation timer

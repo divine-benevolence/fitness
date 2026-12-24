@@ -24,6 +24,13 @@ export const EMOJI = {
   check: '2705',
   cart: '1f6d2',
   search: '1f50d',
+  sun: '1f31e',
+  leg: '1f9b5',
+  lifter: '1f3cb-fe0f',
+  pill: '1f48a',
+  handshake: '1f91d',
+  juggle: '1f939',
+  hands: '1f64f',
 } as const;
 
 /** A Fluent 3D emoji picture (Microsoft, MIT licence), self-hosted. */

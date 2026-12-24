@@ -4,6 +4,7 @@ import { Flower } from '../components/Flower';
 import { FoodPic } from '../components/FoodPic';
 import { Icon } from '../components/Icon';
 import { Poster } from '../components/Poster';
+import { TenStrip } from '../components/Tens';
 import { Emoji, Seg, type EMOJI } from '../components/ui';
 import { EX_BY_ID } from '../data/exercises';
 import { NUTRIENTS, target } from '../data/nutrients';
@@ -105,6 +106,21 @@ export function Home() {
             </span>
           </a>
         ))}
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">The 10 S’s</p>
+            <h2 className="h2">
+              Ten small things, <em>most days.</em>
+            </h2>
+          </div>
+          <a className="btn ghost" href="#tens">
+            Open the list <Icon name="right" size={16} />
+          </a>
+        </div>
+        <TenStrip />
       </section>
 
       <section className="section home-row">

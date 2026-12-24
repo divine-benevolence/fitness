@@ -25,6 +25,17 @@ const PORTALS: { href: string; emoji: keyof typeof EMOJI; title: string; text: s
   { href: '#sleep', emoji: 'moon', title: 'Sleep', text: 'Sleep-cycle calculator, caffeine curve and a wind-down that works.', tone: '#9b8bd1' },
 ];
 
+/** The best things for you cost nothing. */
+const FREE: { name: string; emoji: keyof typeof EMOJI; href: string }[] = [
+  { name: 'Walking', emoji: 'walker', href: '#tens?s=sunlight' },
+  { name: 'Sunlight', emoji: 'sun', href: '#tens?s=sunlight' },
+  { name: 'Sleep', emoji: 'moon', href: '#sleep' },
+  { name: 'Water', emoji: 'drop', href: '#garden' },
+  { name: 'Quiet time', emoji: 'lotus', href: '#breathe?to=meditate' },
+  { name: 'A slow breath', emoji: 'lungs', href: '#breathe' },
+  { name: 'Gratitude', emoji: 'hands', href: '#tens?s=savor' },
+];
+
 function greeting() {
   const h = new Date().getHours();
   return h < 5 ? 'Still up?' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 22 ? 'Good evening' : 'Good night';
@@ -121,6 +132,21 @@ export function Home() {
           </a>
         </div>
         <TenStrip />
+      </section>
+
+      <section className="section free" aria-label="A thought">
+        <p className="free-lines">
+          {FREE.map((f) => (
+            <span key={f.name}>
+              <a href={f.href}>
+                <Emoji name={f.emoji} size={36} />
+                {f.name}
+              </a>{' '}
+              is <em>free.</em>{' '}
+            </span>
+          ))}
+        </p>
+        <p className="lede">The best things for you cost nothing but a little time.</p>
       </section>
 
       <section className="section home-row">

@@ -9,6 +9,7 @@ export const EMOJI = {
   lotus: '1f9d8',
   bed: '1f6cc',
   runner: '1f3c3',
+  walker: '1f6b6',
   fire: '1f525',
   drop: '1f4a7',
   heart: '2764-fe0f',

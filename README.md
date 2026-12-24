@@ -66,6 +66,8 @@ Sleep, sunlight, squats, strength training, supplements, socialization, skillset
 
 Each card says why it is on the list and links its source.
 
+Under the dial on Today sits a reminder that most of this is free: walking, sunlight, sleep, water, quiet time, a slow breath and gratitude, each linking to its place in Mojo.
+
 ### Garden & Studio
 - **Garden**: each day becomes a flower with one petal each for move, nourish, breathe and sleep. You also get streaks, a 12-week view, water and mood tracking, and your session history.
 - **Studio**:
